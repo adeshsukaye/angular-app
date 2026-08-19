@@ -26,13 +26,8 @@ export class Home {
   housingService: HousingService = inject(HousingService);
   filteredLocationList: HousingLocationInfo[] = [];
   constructor() {
-    this.housingService
-      .getAllHousingLocations()
-      .then((housingLocationList: HousingLocationInfo[]) => {
-        this.housingLocationList = housingLocationList;
-        this.filteredLocationList = housingLocationList;
-        this.changeDetectorRef.markForCheck();
-      });
+    this.housingLocationList = this.housingService.getAllHousingLocations();
+    this.filteredLocationList = this.housingLocationList;
   }
   filterResults(text: string) {
     if (!text) {
